@@ -1,6 +1,7 @@
 package com.glowkit.themes.ui
 
 import android.graphics.Bitmap
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,7 +33,13 @@ import kotlinx.coroutines.withContext
 @Composable
 fun rememberWallpaperBitmap(spec: WallpaperSpec, w: Int, h: Int): Bitmap? =
     produceState<Bitmap?>(null, spec.id, w, h) {
-        value = withContext(Dispatchers.Default) { renderWallpaper(spec, w, h) }
+        val t0 = System.currentTimeMillis()
+        value = withContext(Dispatchers.Default) {
+            runCatching { renderWallpaper(spec, w, h) }
+                .onFailure { Log.e("Glowkit", "Render failed for ${spec.id} ${w}x$h", it) }
+                .getOrNull()
+        }
+        Log.d("Glowkit", "Rendered ${spec.id} ${w}x$h in ${System.currentTimeMillis() - t0}ms ok=${value != null}")
     }.value
 
 @Composable

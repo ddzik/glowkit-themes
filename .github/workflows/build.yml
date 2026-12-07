@@ -54,7 +54,7 @@ jobs:
             mkdir -p shots
             adb install -r apks/debug/app-debug.apk
             adb shell am start -W -n com.glowkit.themes/.MainActivity --es tab wallpapers; sleep 12; adb exec-out screencap -p > shots/1-wallpapers.png
-            adb shell am start -W -n com.glowkit.themes/.MainActivity --es tab wallpapers --es wallpaper dunes_lagoon; sleep 6; adb exec-out screencap -p > shots/2-wallpaper-detail.png
+            adb shell am start -W -n com.glowkit.themes/.MainActivity --es tab wallpapers --es wallpaper dunes_lagoon; sleep 6; adb exec-out screencap -p > shots/2-wallpaper-detail.png; sleep 10; adb exec-out screencap -p > shots/2b-wallpaper-detail-later.png
             adb shell am start -W -n com.glowkit.themes/.MainActivity --es tab icons; sleep 6; adb exec-out screencap -p > shots/3-icons.png
             adb shell am start -W -n com.glowkit.themes/.MainActivity --es tab widgets; sleep 6; adb exec-out screencap -p > shots/4-widgets.png
             adb shell am start -W -n com.glowkit.themes/.MainActivity --es tab premium; sleep 6; adb exec-out screencap -p > shots/5-premium.png
