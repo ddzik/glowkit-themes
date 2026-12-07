@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -61,3 +64,13 @@ jobs:
         with:
           name: screenshots
           path: shots/
+      - name: Publish APKs and screenshots to the "builds" branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p out && cp -r shots out/screenshots && cp apks/debug/app-debug.apk out/glowkit-debug.apk && cp apks/release/app-release.apk out/glowkit-release.apk
+          cd out
+          git init -q -b builds
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          echo "Latest build of ${GITHUB_SHA}. Install glowkit-debug.apk to try the app." > README.md
+          git add -A && git commit -qm "Build ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" builds
