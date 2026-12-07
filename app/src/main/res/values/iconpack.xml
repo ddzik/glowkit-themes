@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="icon_pack">
+        <item>gk_phone</item>
+        <item>gk_messages</item>
+        <item>gk_camera</item>
+        <item>gk_settings</item>
+        <item>gk_browser</item>
+        <item>gk_mail</item>
+        <item>gk_music</item>
+        <item>gk_maps</item>
+        <item>gk_calendar</item>
+        <item>gk_clock</item>
+        <item>gk_gallery</item>
+        <item>gk_calculator</item>
+        <item>gk_contacts</item>
+        <item>gk_files</item>
+    </string-array>
+</resources>

@@ -1,0 +1,63 @@
+name: Build app
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build debug + release APKs
+        run: ./gradlew --no-daemon assembleDebug assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glowkit-apks
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/release/app-release.apk
+
+  screenshots:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: glowkit-apks
+          path: apks
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run on emulator and take screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            mkdir -p shots
+            adb install -r apks/debug/app-debug.apk
+            A=com.glowkit.themes/.MainActivity
+            adb shell am start -W -n $A --es tab wallpapers; sleep 12; adb exec-out screencap -p > shots/1-wallpapers.png
+            adb shell am start -W -n $A --es tab wallpapers --es wallpaper dunes_lagoon; sleep 6; adb exec-out screencap -p > shots/2-wallpaper-detail.png
+            adb shell am start -W -n $A --es tab icons; sleep 6; adb exec-out screencap -p > shots/3-icons.png
+            adb shell am start -W -n $A --es tab widgets; sleep 6; adb exec-out screencap -p > shots/4-widgets.png
+            adb shell am start -W -n $A --es tab premium; sleep 6; adb exec-out screencap -p > shots/5-premium.png
+            adb logcat -d | grep -iE "glowkit|AndroidRuntime|Ads|Billing" | tail -200 > shots/logcat.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots/

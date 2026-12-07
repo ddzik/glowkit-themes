@@ -1,0 +1,5 @@
+<resources>
+    <color name="bg">#FF12101C</color>
+    <color name="icon_bg_start">#FF7B5CFF</color>
+    <color name="icon_bg_end">#FFFF7A8A</color>
+</resources>

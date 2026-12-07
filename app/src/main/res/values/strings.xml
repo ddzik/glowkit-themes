@@ -1,0 +1,9 @@
+<resources>
+    <!-- GUESS: placeholder app name -->
+    <string name="app_name">Glowkit Themes</string>
+    <string name="widget_clock_name">Glowkit Clock</string>
+    <string name="widget_mini_name">Glowkit Mini Clock</string>
+    <string name="widget_desc">A themed clock for your home screen</string>
+    <!-- Google's public TEST ids. Swap for real ones from your AdMob account before publishing. -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <version>1</version>
+    <category title="All" />
+    <item drawable="gk_phone" />
+    <item drawable="gk_messages" />
+    <item drawable="gk_camera" />
+    <item drawable="gk_settings" />
+    <item drawable="gk_browser" />
+    <item drawable="gk_mail" />
+    <item drawable="gk_music" />
+    <item drawable="gk_maps" />
+    <item drawable="gk_calendar" />
+    <item drawable="gk_clock" />
+    <item drawable="gk_gallery" />
+    <item drawable="gk_calculator" />
+    <item drawable="gk_contacts" />
+    <item drawable="gk_files" />
+</resources>

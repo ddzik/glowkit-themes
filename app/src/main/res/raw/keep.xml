@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launchers look up icon-pack drawables by name, so stop the shrinker from removing them. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/gk_*,@xml/appfilter,@xml/drawable" />
